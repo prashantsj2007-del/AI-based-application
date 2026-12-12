@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome, {{user}}</h2>
+
+<head> <link rel="stylesheet" href="style.css"> </head>
+
+<div class="card">
+  <h3>Resume analyser</h3>
+
+  <form method="post" enctype="multipart/form-data">
+    <textarea name="resume" placeholder="Paste your resume (Optional)"></textarea>
+    <p>Upload file of your resume :</p>
+    <input type="file" name="file">
+    <input type="text" name="role" placeholder="which role your applying for : (e.g software developer)" required>
+    <button type="submit">Upload</button>
+  </form>
+
+</div>
+
+{% if result %}
+<div class="red">
+  {% if result and result.error %}
+  <p style="color:red">Error accured:{{result.error}}</p>
+  {% endif %}
+
+  <h3>Skills:</h3>
+  <ul>
+    {% for s in result.get("skills", []) %}
+    <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+  
+  <h3>Mising skills:</h3>
+  <ul>
+    {% for s in result.get("missing_skills", []) %}
+    <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+  
+  <h3>Roadmap:</h3>
+  <ul>
+    {% for s in result.get("roadmap", []) %}
+    <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+  
+  <h3>Interview Questions:</h3>
+  <ul>
+    {% for s in result.get("interview_questions", []) %}
+    <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% endblock %}
